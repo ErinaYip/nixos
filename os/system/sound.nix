@@ -1,8 +1,4 @@
-{
-  lib,
-  eriniteLib,
-  ...
-} @ args:
+{eriniteLib, ...} @ args:
 eriniteLib.mkModule args {
   configFn = {...}: {
     security.rtkit.enable = true;

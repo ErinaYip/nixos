@@ -18,6 +18,10 @@ in {
   home.packages = with pkgs; [
     # materialgram
     ollama-cuda
+
+    jetbrains.idea
+    jadx
+    wireshark
   ];
 
   home.sessionVariables = env;

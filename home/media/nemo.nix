@@ -34,15 +34,15 @@ with eriniteLib;
       };
 
       home.file.".config/gtk-3.0/bookmarks".text = ''
-        file://${config.home.homeDirectory}/Applications Applications
-        file://${config.home.homeDirectory}/Desktop Desktop
-        file://${config.home.homeDirectory}/Development Development
-        file://${config.home.homeDirectory}/Documents Documents
         file://${config.home.homeDirectory}/Downloads Downloads
-        file://${config.home.homeDirectory}/Library Library
-        file://${config.home.homeDirectory}/nixos nixos
+        file://${config.home.homeDirectory}/Documents Documents
         file://${config.home.homeDirectory}/Pictures Pictures
         file://${config.home.homeDirectory}/Videos Videos
+        file://${config.home.homeDirectory}/Development Development
+        file://${config.home.homeDirectory}/nixos nixos
+        file://${config.home.homeDirectory}/Applications Applications
+        file://${config.home.homeDirectory}/Desktop Desktop
+        file://${config.home.homeDirectory}/Library Library
       '';
 
       services.udiskie = {
