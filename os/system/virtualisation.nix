@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  default,
   eriniteLib,
   ...
 } @ args:
@@ -38,7 +39,7 @@ with eriniteLib;
             enableKvm = false;
           };
 
-          users.extraGroups.vboxusers.members = ["user-with-access-to-virtualbox"];
+          users.extraGroups.vboxusers.members = [default.username];
         })
 
         (lib.mkIf cfg.wine {
