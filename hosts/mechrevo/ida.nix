@@ -2,7 +2,7 @@
   # IDA Pro is a commercial, manually installed application. Keep it out of the
   # Nix store and point the wrapper at the local installation directory instead,
   # so updating IDA only means replacing that directory.
-  installDir = "/home/era/Applications/ida-pro-9.3";
+  installDir = "/home/era/Applications/ida-pro-9.5";
 
   # IDAPython needs a real libpython shared object; IDA does not bundle one on
   # Linux. `idapyswitch` records the chosen library in ~/.idapro/ida.reg.
@@ -20,10 +20,13 @@
     libsecret
     openssl
     libkrb5
+    pcre2
 
     wayland
 
     libxcb
+    libxext
+    libxtst
     libx11
     libxi
     libxrender
@@ -71,7 +74,7 @@ in {
   home.packages = [ida];
 
   xdg.desktopEntries.ida-pro = {
-    name = "IDA Pro 9.3";
+    name = "IDA Pro 9.5";
     genericName = "Disassembler and debugger";
     comment = "Interactive disassembler running from the local IDA Pro installation";
     exec = "ida %f";
