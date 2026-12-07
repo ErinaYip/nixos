@@ -37,7 +37,7 @@ in {
       (bind "SUPER + Y" "panel-toggle wallpaper")
       (bind "SUPER + O" "panel-toggle control-center")
       (bind "SUPER + TAB" "window-switcher")
-      (bind "SUPER + ALT + L" "session lock")
+      (bind "SUPER + Backspace" "session lock")
       (bind "SUPER + X" "panel-toggle session")
       (bind "SUPER + S" "screenshot-region")
       (bind "SUPER + SHIFT + S" "screenshot-fullscreen")

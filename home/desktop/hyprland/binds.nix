@@ -16,6 +16,25 @@
     k = "up";
     j = "down";
   };
+
+  resizeDelta = {
+    h = {
+      x = -50;
+      y = 0;
+    };
+    l = {
+      x = 50;
+      y = 0;
+    };
+    k = {
+      x = 0;
+      y = -50;
+    };
+    j = {
+      x = 0;
+      y = 50;
+    };
+  };
 in {
   gesture = [
     {
@@ -81,6 +100,7 @@ in {
       builtins.concatLists (map (x: [
           (bind "SUPER + ${x.key}" ''hl.dsp.focus({ direction = "${directionName.${x.dir}}" })'')
           (bind "SUPER + SHIFT + ${x.key}" ''hl.dsp.window.move({ direction = "${directionName.${x.dir}}" })'')
+          (bind "SUPER + ALT + ${x.key}" ''hl.dsp.window.resize({ x = ${toString resizeDelta.${x.dir}.x}, y = ${toString resizeDelta.${x.dir}.y}, relative = true })'')
         ]) [
           {
             key = "H";
