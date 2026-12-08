@@ -50,7 +50,7 @@ in {
       (bindWithOpts "SUPER + mouse:273" "hl.dsp.window.resize()" {mouse = true;})
 
       (bind "SUPER + Q" "hl.dsp.window.close()")
-      (bind "SUPER  + A" ''hl.dsp.window.fullscreen({ mode = "maximized" })'')
+      (bind "SUPER + A" ''hl.dsp.window.fullscreen({ mode = "maximized" })'')
       (bind "SUPER + F" ''hl.dsp.window.float({ action = "toggle" })'')
 
       (bind "SUPER + R" ''hl.dsp.layout("colresize +conf")'')
