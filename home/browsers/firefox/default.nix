@@ -36,6 +36,12 @@ in
             inherit search;
             extensions.force = true;
 
+            userChrome = ''
+              .titlebar-buttonbox-container {
+                display: none !important;
+              }
+            '';
+
             settings = {
               "intl.locale.requested" = "zh-CN,en-US";
               "layout.spellcheckDefault" = 0;
