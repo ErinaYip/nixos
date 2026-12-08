@@ -26,6 +26,19 @@ with eriniteLib;
         ];
       };
 
+      xdg.portal = {
+        enable = true;
+        xdgOpenUsePortal = true;
+        extraPortals = with pkgs; [xdg-desktop-portal-gtk];
+        config = {
+          hyprland = {
+            default = ["hyprland" "gtk"];
+            "org.freedesktop.impl.portal.FileChooser" = ["gtk"];
+            "org.freedesktop.impl.portal.OpenURI" = ["gtk"];
+          };
+        };
+      };
+
       nix.settings = {
         substituters = ["https://hyprland.cachix.org"];
         trusted-substituters = ["https://hyprland.cachix.org"];

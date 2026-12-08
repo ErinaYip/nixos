@@ -20,14 +20,16 @@ in {
       {initial_title = title;}
       {float = true;})
     [
-      ".*图片和视频.*"
-      ".*图片查看器.*"
-      ".*视频播放器.*"
-      ".*媒体查看器.*"
-      ".*画中画.*"
-      ".*打开文件.*"
-      ".*提取.*"
+      "图片和视频"
+      "图片查看器"
+      "视频播放器"
+      "媒体查看器"
+      "画中画"
+      "打开文件"
+      "选择文件"
+      "提取"
 
+      "Select what to share"
       "EmojiFloatWnd"
       "io.github.celluloid_player.Celluloid"
       "好友列表"
