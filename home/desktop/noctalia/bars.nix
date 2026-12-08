@@ -10,6 +10,7 @@
     radius_top_right = 0;
     scale = 0.8;
     thickness = 32;
+    shadow = false;
 
     start = [
       "launcher"

@@ -7,6 +7,12 @@
     corner_radius_scale = 2.0;
     panel.transparency_mode = "soft";
     screenshot.directory = "${config.xdg.userDirs.pictures}/Screenshots";
+    show_close_buttons = false;
+
+    screen_corners = {
+      enabled = true;
+      size = 22;
+    };
   };
 
   theme = {
