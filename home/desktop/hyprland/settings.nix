@@ -3,8 +3,8 @@
     general = {
       gaps_in = 1;
       gaps_out = 2;
-      border_size = 3;
-      layout = "master";
+      border_size = 0;
+      layout = "scrolling";
       resize_on_border = true;
     };
 
@@ -20,8 +20,8 @@
 
     scrolling = {
       column_width = 0.5;
-      explicit_column_widths = "0.333, 0.5, 0.667, 0.833";
-      follow_min_visible = 0;
+      explicit_column_widths = "0.333, 0.5, 0.667";
+      follow_min_visible = 0.2;
     };
 
     xwayland = {
@@ -43,21 +43,23 @@
 
     decoration = {
       rounding = 12;
-      active_opacity = 0.95;
+      active_opacity = 0.9;
       inactive_opacity = 0.8;
 
-      # shadow = {
-      #   enabled = true;
-      #   range = 4;
-      #   render_power = 3;
-      #   color = "rgba(1a1a1aee)";
-      # };
+      shadow = {
+        enabled = true;
+        range = 32;
+        render_power = 4;
+      };
 
       blur = {
         enabled = true;
-        size = 3;
+
+        brightness = 1.2;
+        contrast = 0.5;
+        noise = 0;
         passes = 2;
-        vibrancy = 0.1696;
+        size = 5;
       };
     };
 

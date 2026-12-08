@@ -11,26 +11,26 @@
   bind = mods: dispatcher: bindWithOpts mods dispatcher {};
 
   directionName = {
-    h = "left";
-    l = "right";
-    k = "up";
-    j = "down";
+    H = "left";
+    L = "right";
+    K = "up";
+    J = "down";
   };
 
   resizeDelta = {
-    h = {
+    H = {
       x = -50;
       y = 0;
     };
-    l = {
+    L = {
       x = 50;
       y = 0;
     };
-    k = {
+    K = {
       x = 0;
       y = -50;
     };
-    j = {
+    J = {
       x = 0;
       y = 50;
     };
@@ -50,16 +50,20 @@ in {
       (bindWithOpts "SUPER + mouse:273" "hl.dsp.window.resize()" {mouse = true;})
 
       (bind "SUPER + Q" "hl.dsp.window.close()")
-      (bind "SUPER + A" ''hl.dsp.window.fullscreen({ mode = "maximized" })'')
+      (bind "SUPER + A" ''hl.dsp.window.fullscreen()'')
+      (bind "SUPER + SHIFT + A" ''hl.dsp.window.fullscreen({ mode = "maximized" })'')
       (bind "SUPER + F" ''hl.dsp.window.float({ action = "toggle" })'')
-      # (bind "SUPER + R" ''hl.dsp.layout("colresize +conf")'')
-      # (bind "SUPER + SHIFT + R" ''hl.dsp.layout("colresize -conf")'')
+
+      (bind "SUPER + R" ''hl.dsp.layout("colresize +conf")'')
+      (bind "SUPER + SHIFT + R" ''hl.dsp.layout("colresize -conf")'')
+      (bind "SUPER + SHIFT + mouse_up" ''hl.dsp.focus({ direction = "left" })'')
+      (bind "SUPER + SHIFT + mouse_down" ''hl.dsp.focus({ direction = "right" })'')
 
       (bind "SUPER + CTRL + R" ''hl.dsp.exec_cmd("hyprctl reload")'')
       (bind "SUPER + CTRL + E" "hl.dsp.exit()")
 
       (bind "SUPER + Return" ''hl.dsp.exec_cmd("kitty")'')
-      (bind "SUPER + T" ''hl.dsp.exec_cmd("kitty --title=float")'')
+      (bind "SUPER + T" ''hl.dsp.exec_cmd("kitty", { float = true })'')
 
       (bind "SUPER + B" ''hl.dsp.exec_cmd("firefox")'')
       # (bind "SUPER + C" ''hl.dsp.exec_cmd("code")'')
@@ -76,8 +80,8 @@ in {
       (bind "SUPER + minus" ''hl.dsp.focus({ workspace = "r-1" })'')
       (bind "SUPER + equal" ''hl.dsp.focus({ workspace = "r+1" })'')
 
-      (bind "SUPER + SHIFT + mouse_up" ''hl.dsp.window.move({ workspace = "r-1" })'')
-      (bind "SUPER + SHIFT + mouse_down" ''hl.dsp.window.move({ workspace = "r+1" })'')
+      # (bind "SUPER + SHIFT + mouse_up" ''hl.dsp.window.move({ workspace = "r-1" })'')
+      # (bind "SUPER + SHIFT + mouse_down" ''hl.dsp.window.move({ workspace = "r+1" })'')
       (bind "SUPER + SHIFT + P" ''hl.dsp.window.move({ workspace = "r-1" })'')
       (bind "SUPER + SHIFT + N" ''hl.dsp.window.move({ workspace = "r+1" })'')
       (bind "SUPER + SHIFT + I" ''hl.dsp.window.move({ workspace = "r-1" })'')
@@ -97,27 +101,21 @@ in {
         9)
     )
     ++ (
-      builtins.concatLists (map (x: [
-          (bind "SUPER + ${x.key}" ''hl.dsp.focus({ direction = "${directionName.${x.dir}}" })'')
-          (bind "SUPER + SHIFT + ${x.key}" ''hl.dsp.window.move({ direction = "${directionName.${x.dir}}" })'')
-          (bind "SUPER + ALT + ${x.key}" ''hl.dsp.window.resize({ x = ${toString resizeDelta.${x.dir}.x}, y = ${toString resizeDelta.${x.dir}.y}, relative = true })'')
-        ]) [
-          {
-            key = "H";
-            dir = "h";
-          }
-          {
-            key = "L";
-            dir = "l";
-          }
-          {
-            key = "K";
-            dir = "k";
-          }
-          {
-            key = "J";
-            dir = "j";
-          }
-        ])
+      builtins.concatLists (
+        map (x: [
+          (bind "SUPER + ${x}" ''hl.dsp.focus({ direction = "${directionName.${x}}" })'')
+          (bind "SUPER + SHIFT + ${x}" ''hl.dsp.window.move({ direction = "${directionName.${x}}" })'')
+          (bindWithOpts
+            "SUPER + ALT + ${x}"
+            ''
+              hl.dsp.window.resize( {
+                x = ${toString resizeDelta.${x}.x},
+                y = ${toString resizeDelta.${x}.y},
+                relative = true }
+              )
+            ''
+            {repeating = true;})
+        ]) ["H" "L" "K" "J"]
+      )
     );
 }

@@ -14,14 +14,6 @@ in {
       (mkRule
         {fullscreen = 1;}
         {opacity = "1.0 override 1.0 override";})
-
-      (mkRule
-        {initial_title = ".*float.*";}
-        {
-          float = true;
-          size = ["60%" "70%"];
-          center = true;
-        })
     ]
     ++ map (title:
       mkRule
