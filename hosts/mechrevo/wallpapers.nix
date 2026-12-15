@@ -4,11 +4,6 @@
       url = "https://media-cdn-zspms.kurogame.com/pnswebsite/website2.0/images/1773936000000/ogvbi74cjtbp460lif-17739965468193.png";
       hash = "sha256-Hl/vRLR2V0F3JRrYl0JYjxWN9KVWkFpzaWFojOXHmJQ=";
     };
-    "kurogame-blue-light.png" = {
-      url = "https://media-cdn-zspms.kurogame.com/pnswebsite/website2.0/images/1773936000000/p4w55y5r9nube7xy4d-177399637338912.png";
-      hash = "sha256-ZuGDUi+W9DOFNdBw8XWFD53YVvXrA7Ybo/ndyjDugBI=";
-      polarity = "light";
-    };
     "kurogame-neon-purple.png" = {
       url = "https://media-cdn-zspms.kurogame.com/pnswebsite/website2.0/images/1770134400000/f8pracrulrwq5570gx-177017628557319.png";
       hash = "sha256-5EGHH5D+VYMopFQTUy4TjPkLs3MN+e4VzBiJEXHiZUM=";
@@ -24,10 +19,6 @@
     "kurogame-red-orange.png" = {
       url = "https://media-cdn-zspms.kurogame.com/pnswebsite/website2.0/images/1790697600000/1xiveo5fbb7jzt2puv-17907619445411.%E8%81%94%E5%8A%A8kv.png";
       hash = "sha256-hxydfGe4/tuD0onlkgdZf4fhjVOc0Eghi9kROcF0rsg=";
-    };
-    "kurogame-sky.png" = {
-      url = "https://media-cdn-zspms.kurogame.com/pnswebsite/website2.0/images/1790697600000/y9b8ahsp9ndbwhardw-179076168731209.png";
-      hash = "sha256-HkscmP/ZxIbI3QnmSADswdplulaHiEr3jXgT0SobyyM=";
     };
     "kurogame-grass-turquoise.png" = {
       url = "https://media-cdn-zspms.kurogame.com/pnswebsite/website2.0/images/1784563200000/mc9wk5ybzgd8bvm7di-17846266677606.jpg";
