@@ -55,8 +55,8 @@ in {
 
       (bind "SUPER + R" ''hl.dsp.layout("colresize +conf")'')
       (bind "SUPER + SHIFT + R" ''hl.dsp.layout("colresize -conf")'')
-      (bind "SUPER + SHIFT + mouse_up" ''hl.dsp.focus({ direction = "left" })'')
-      (bind "SUPER + SHIFT + mouse_down" ''hl.dsp.focus({ direction = "right" })'')
+      (bind "SUPER + ALT + mouse_up" ''hl.dsp.focus({ direction = "left" })'')
+      (bind "SUPER + ALT + mouse_down" ''hl.dsp.focus({ direction = "right" })'')
 
       (bind "SUPER + CTRL + R" ''hl.dsp.exec_cmd("hyprctl reload")'')
       (bind "SUPER + CTRL + E" "hl.dsp.exit()")
@@ -79,8 +79,8 @@ in {
       (bind "SUPER + minus" ''hl.dsp.focus({ workspace = "r-1" })'')
       (bind "SUPER + equal" ''hl.dsp.focus({ workspace = "r+1" })'')
 
-      # (bind "SUPER + SHIFT + mouse_up" ''hl.dsp.window.move({ workspace = "r-1" })'')
-      # (bind "SUPER + SHIFT + mouse_down" ''hl.dsp.window.move({ workspace = "r+1" })'')
+      (bind "SUPER + SHIFT + mouse_up" ''hl.dsp.window.move({ workspace = "r-1" })'')
+      (bind "SUPER + SHIFT + mouse_down" ''hl.dsp.window.move({ workspace = "r+1" })'')
       (bind "SUPER + SHIFT + P" ''hl.dsp.window.move({ workspace = "r-1" })'')
       (bind "SUPER + SHIFT + N" ''hl.dsp.window.move({ workspace = "r+1" })'')
       (bind "SUPER + SHIFT + I" ''hl.dsp.window.move({ workspace = "r-1" })'')
