@@ -55,8 +55,8 @@ in {
 
       (bind "SUPER + R" ''hl.dsp.layout("colresize +conf")'')
       (bind "SUPER + SHIFT + R" ''hl.dsp.layout("colresize -conf")'')
-      (bind "SUPER + ALT + mouse_up" ''hl.dsp.focus({ direction = "left" })'')
-      (bind "SUPER + ALT + mouse_down" ''hl.dsp.focus({ direction = "right" })'')
+      (bind "SUPER + CTRL + mouse_up" ''hl.dsp.focus({ direction = "left" })'')
+      (bind "SUPER + CTRL + mouse_down" ''hl.dsp.focus({ direction = "right" })'')
 
       (bind "SUPER + CTRL + R" ''hl.dsp.exec_cmd("hyprctl reload")'')
       (bind "SUPER + CTRL + E" "hl.dsp.exit()")
