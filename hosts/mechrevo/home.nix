@@ -43,7 +43,8 @@
       };
     }
   ];
-  wayland.windowManager.hyprland.extraConfig = let
+
+  wayland.windowManager.hyprland.extraLuaFiles."00-monitors" = let
     eDP = "China Star Optoelectronics Technology Co. Ltd MNG007DA5-4";
     DP = "HKC OVERSEAS LIMITED X5 0000000000001";
   in ''

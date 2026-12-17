@@ -1,11 +1,14 @@
 {eriniteLib, ...}: let
   inherit (eriniteLib) enabled;
 in {
-  imports = [./wallpapers.nix];
+  imports = [
+    ./wallpapers.nix
+  ];
 
   osModules = [
     ./hardware-configuration.nix
     ./os.nix
+    ./sunshine-host.nix
     {
       erinite.os = {
         presets = {
